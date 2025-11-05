@@ -1,0 +1,116 @@
+ONLINEBOOKSTORE – SQL SERVER CONNECTION GUIDE (GLASSFISH)
+=================================================================
+
+1️⃣ CREATE AND SET UP DATABASE
+-------------------------------
+1. Open SQL Server Management Studio (SSMS).
+2. Run: database/OnlineBookStore_schema.sql to create the database and tables.
+3. Remember your connection info:
+   - Server: localhost
+   - Port: 1433
+   - User: sa
+   - Password: <your_password>
+
+
+2️⃣ INSTALL SQL SERVER JDBC DRIVER
+----------------------------------
+1. Download the official Microsoft JDBC Driver:
+   👉 https://learn.microsoft.com/en-us/sql/connect/jdbc/download-microsoft-jdbc-driver-for-sql-server
+2. Extract the downloaded file.
+3. Copy **mssql-jdbc-XX.jar** to:
+   glassfish/domains/domain1/lib
+4. Restart the GlassFish server.
+
+
+3️⃣ CONFIGURE DATASOURCE (glassfish-resources.xml)
+--------------------------------------------------
+📁 File location: OnlineBookStore-ejb → Configuration Files → META-INF → glassfish-resources.xml
+
+📄 Example content:
+------------------------------------------------
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE resources PUBLIC "-//GlassFish.org//DTD GlassFish Application Server 3.1 Resource Definitions//EN" "http://glassfish.org/dtds/glassfish-resources_1_5.dtd">
+<resources>
+  <jdbc-resource enabled="true" jndi-name="jdbc/OnlineBookStoreDS" object-type="user" pool-name="OnlineBookStorePool">
+    <description>OnlineBookStore DataSource</description>
+  </jdbc-resource>
+
+  <jdbc-connection-pool
+      name="OnlineBookStorePool"
+      datasource-classname="com.microsoft.sqlserver.jdbc.SQLServerDataSource"
+      res-type="javax.sql.DataSource"
+      steady-pool-size="8"
+      max-pool-size="32"
+      idle-timeout-in-seconds="300"
+      is-connection-validation-required="false">
+
+    <property name="URL" value="jdbc:sqlserver://localhost:1433;databaseName=OnlineBookStore;encrypt=true;trustServerCertificate=true;"/>
+    <property name="User" value="sa"/>
+    <property name="Password" value="sa"/>
+  </jdbc-connection-pool>
+</resources>
+------------------------------------------------
+
+
+4️⃣ CONFIGURE persistence.xml
+------------------------------
+📁 File location: OnlineBookStore-ejb → META-INF → persistence.xml
+
+📄 Example content:
+------------------------------------------------
+<persistence xmlns="http://java.sun.com/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://java.sun.com/xml/ns/persistence
+             http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd"
+             version="2.0">
+
+    <persistence-unit name="OnlineBookStorePU" transaction-type="JTA">
+        <jta-data-source>jdbc/OnlineBookStoreDS</jta-data-source>
+    </persistence-unit>
+</persistence>
+------------------------------------------------
+
+
+5️⃣ DEPLOY THE APPLICATION
+---------------------------
+Option 1 – From NetBeans:
+   - Right-click the `OnlineBookStore-war` project → **Run**.
+   - NetBeans will build and deploy automatically to GlassFish.
+
+Option 2 – From Admin Console:
+   - Visit http://localhost:4848
+   - Go to **Applications → Deploy**
+   - Select file: build/OnlineBookStore.war
+   - Click “Deploy”
+
+
+6️⃣ ACCESS THE WEBSITE
+-----------------------
+🌐 User site:
+   http://localhost:8080/OnlineBookStore-war/
+
+🔐 Admin dashboard:
+   http://localhost:8080/OnlineBookStore-war/admin/admin-dashboard
+   Use credentials from **admin-creds.txt**
+
+
+7️⃣ TEST DATABASE CONNECTION
+-----------------------------
+1. Go to: http://localhost:4848
+2. Navigate to: **Resources → JDBC → Connection Pools**
+3. Select: OnlineBookStorePool → click “Ping”
+4. If message shows “Ping Succeeded” → Connection successful ✅
+
+
+8️⃣ TROUBLESHOOTING
+-------------------
+- Ensure JNDI name matches in both glassfish-resources.xml and persistence.xml.
+- Verify SQL Server is running and listening on port 1433.
+- Allow SQL authentication (not Windows authentication).
+- If SSL error occurs, add:
+  `encrypt=true;trustServerCertificate=true` to the JDBC URL.
+- Check firewall or access permissions if connection fails.
+
+=================================================================
+✅ DONE: GLASSFISH IS SUCCESSFULLY CONNECTED TO SQL SERVER!
+=================================================================

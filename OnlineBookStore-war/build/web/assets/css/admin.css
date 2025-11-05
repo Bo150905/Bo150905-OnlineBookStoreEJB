@@ -1,0 +1,420 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+body {
+    background: #f4f6f9;
+    color: #333;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 240px;
+    background: #07364B;
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+}
+.sidebar .logo {
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 30px;
+}
+.sidebar .menu {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+.sidebar .menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    color: #bbb;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.2s;
+}
+.sidebar .menu a:hover,
+.sidebar .menu a.active {
+    background: #0A4C66;
+    color: #fff;
+    border-radius: 8px;
+}
+.sidebar .menu a i {
+    width: 18px;
+}
+
+.sidebar .user {
+    margin-top: auto;
+    padding: 15px 20px;
+    color: #fff;
+    cursor: pointer;
+    position: relative;
+    background: #052937;
+    border-top: 1px solid #0A4C66;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.sidebar .user:hover {
+    background: #0A4C66;
+}
+.sidebar .user-dropdown {
+    display: none;
+    position: absolute;
+    bottom: 55px;
+    left: 20px;
+    width: 200px;
+    background: #fff;
+    color: #333;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    padding: 10px;
+    z-index: 2000;
+}
+.sidebar .user.open .user-dropdown {
+    display: block;
+}
+.sidebar .logout-btn {
+    display: block;
+    margin-top: 10px;
+    padding: 8px 10px;
+    background: #e74c3c;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    text-decoration: none;
+}
+.sidebar .logout-btn:hover {
+    background: #c0392b;
+}
+
+.main-content {
+    margin-left: 240px;
+    padding: 30px 20px;
+    width: calc(100% - 240px);
+}
+.title {
+    font-size: 1.6rem;
+    color: #07364B;
+    margin-bottom: 20px;
+}
+
+.admin-table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+.admin-table thead {
+    background: #07364B;
+    color: #fff;
+}
+.admin-table th,
+.admin-table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+.admin-table tr:hover {
+    background: #f9f9f9;
+}
+
+@media (max-width: 768px) {
+    .admin-table thead {
+        display: none;
+    }
+    .admin-table tr {
+        display: block;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+    }
+    .admin-table td {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px;
+    }
+    .admin-table td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #555;
+    }
+}
+
+.btn {
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: 0.2s;
+}
+.btn-primary {
+    background: #07364B;
+    color: #fff;
+}
+.btn-primary:hover {
+    background: #0A4C66;
+}
+.btn-danger {
+    background: #e74c3c;
+    color: #fff;
+}
+.btn-danger:hover {
+    background: #c0392b;
+}
+.btn-success {
+    background: #2ecc71;
+    color: #fff;
+}
+.btn-success:hover {
+    background: #27ae60;
+}
+.btn-small {
+    padding: 4px 8px;
+    font-size: 12px;
+    margin-left: 6px;
+}
+
+.form-card {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+}
+.form-card.active {
+    display: flex;
+}
+.form-card .form-content {
+    background: #fff;
+    padding: 30px 25px;
+    border-radius: 12px;
+    width: 500px;
+    max-width: 90%;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    animation: popup 0.3s ease;
+}
+.form-card h2 {
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    color: #07364B;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+.form-card input,
+.form-card textarea,
+.form-card select {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+.form-card textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+@keyframes popup {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.search-form input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+.search-form input:focus {
+    border-color: #07364B;
+    box-shadow: 0 0 5px rgba(7,54,75,0.3);
+}
+.search-form button {
+    padding: 10px 16px;
+    background: #07364B;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.search-form button:hover {
+    background: #0A4C66;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 25px 0;
+}
+.pagination .page-btn {
+    display: inline-block;
+    padding: 8px 14px;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #07364B;
+    font-weight: 600;
+    transition: 0.2s;
+}
+.pagination .page-btn:hover {
+    background: #07364B;
+    color: #fff;
+}
+.pagination .page-btn.active {
+    background: #07364B;
+    color: #fff;
+    border-color: #07364B;
+}
+
+.header-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    gap: 5px;
+}
+
+.page-btn {
+    display: inline-block;
+    padding: 6px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #333;
+    background-color: #fff;
+    transition: background-color 0.2s;
+}
+
+.page-btn:hover {
+    background-color: #007bff;
+    color: #fff;
+}
+
+.page-btn.active {
+    background-color: #007bff;
+    color: #fff;
+    pointer-events: none;
+}
+/* ============================= */
+/* 📦 VIEW ITEMS - Order Details */
+/* ============================= */
+.wishlist-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    background: #fdfdfd;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+.wishlist-table thead {
+    background: #0A4C66;
+    color: #fff;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.wishlist-table th,
+.wishlist-table td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 0.95rem;
+}
+
+.wishlist-table tr:last-child td {
+    border-bottom: none;
+}
+
+.wishlist-table tr:hover {
+    background: #f8f9fa;
+}
+
+tr[id^="products-"] {
+    transition: all 0.3s ease;
+}
+tr[id^="products-"][style*="display: none"] {
+    opacity: 0;
+    transform: translateY(-5px);
+}
+tr[id^="products-"]:not([style*="display: none"]) {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+    .wishlist-table thead {
+        display: none;
+    }
+    .wishlist-table tr {
+        display: block;
+        margin-bottom: 12px;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .wishlist-table td {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px;
+    }
+    .wishlist-table td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #555;
+    }
+}
